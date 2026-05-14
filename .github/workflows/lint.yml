@@ -1,0 +1,43 @@
+name: Lint
+
+on: [push, pull_request]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check syntax (ast.parse)
+        run: |
+          python - << 'PYEOF'
+          import ast, sys, pathlib
+          failed = False
+          for p in pathlib.Path('.').rglob('*.py'):
+              try:
+                  ast.parse(p.read_text(encoding='utf-8'))
+                  print(f'  OK  {p}')
+              except SyntaxError as e:
+                  print(f'  FAIL  {p}  line {e.lineno}: {e.msg}')
+                  failed = True
+          sys.exit(1 if failed else 0)
+          PYEOF
+
+      - name: Check metadata fields
+        run: |
+          python - << 'PYEOF'
+          import configparser, sys
+          cfg = configparser.ConfigParser()
+          cfg.read('metadata.txt')
+          required = ['name','version','author','email','description','qgisMinimumVersion']
+          missing = [k for k in required if not cfg.get('general', k, fallback='')]
+          if missing:
+              print('Missing metadata fields:', missing)
+              sys.exit(1)
+          print('Metadata OK')
+          PYEOF

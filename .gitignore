@@ -1,0 +1,47 @@
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── QGIS / plugin development ─────────────────────────────────────────────
+# Compiled UI files (if using Qt Designer .ui files)
+*.pyc
+
+# pb_tool build artefacts
+pb_tool.cfg
+*.zip
+
+# QGIS project files (keep out of plugin repo)
+*.qgz
+*.qgs
+*.qgs~
+
+# Test data — do not commit real field datasets
+testdata/
+sample_data/
+
+# ── OS ────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ── Environment ───────────────────────────────────────────────────────────
+.env
+.venv/
+venv/
+
+# ── Docs build ────────────────────────────────────────────────────────────
+docs/_build/

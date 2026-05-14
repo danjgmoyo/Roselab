@@ -1,0 +1,104 @@
+[general]
+name=RoseLab
+qgisMinimumVersion=3.16
+qgisMaximumVersion=3.99
+description=Circular orientation analysis for any line dataset — lineaments, faults, joints, veins, dykes, drainage networks, roads. Rose diagram, circular statistics, length distribution, fracture intensity, sampling bias correction, two-sample comparison.
+version=1.0.0
+author=Daniel Moyo
+email=moyodanj@gmail.com
+
+about=RoseLab is a comprehensive orientation analysis workspace for line vector datasets from DEM, satellite imagery, field mapping, or any other source. Bearings are extracted automatically from geometry — no attribute preparation required.
+
+  ROSE DIAGRAM
+  - Bidirectional (0-180, undirected features) or full-circle (0-360, directed features)
+  - Half-rose option (clip to northern hemisphere)
+  - Weight types: frequency count | frequency % | cumulative length | length %
+  - Petal scaling: linear | square-root | logarithmic | area-proportion
+  - Attribute field weight: weight petals by any numeric field (aperture, displacement, confidence)
+  - Auto bin-size recommendation (Sanderson and Peacock 2020)
+
+  OVERLAYS
+  - Von Mises KDE smooth density curve
+  - Automatic fracture set detection up to 4 sets (S1-S4)
+  - Set isolation: click a detected set to re-analyse that bearing window only
+  - Mean vector ray with Watson confidence arc (90/95/99%)
+  - Concentric reference circles
+  - User-defined tectonic reference directions
+
+  MULTI-LAYER
+  - Overlay a second dataset as outlined petals on the same rose
+  - Watson U2 non-parametric two-sample comparison (Watson 1962)
+
+  STATISTICS (full table in Studio)
+  - Circular mean, standard deviation, mean resultant length R
+  - Shannon entropy H (bidirectional and full-circle)
+  - Rayleigh test for uniformity (p-value)
+  - Kuiper test for multimodal distributions
+  - Anisotropy index (Woodcock 1977 eigenvalue method)
+  - Cardinal quadrant summary (N / NE / E / SE %)
+
+  FILTERS
+  - Min/max length filter
+  - Up to two azimuth filter windows
+  - Rotation offset
+
+  SAMPLING BIAS
+  - Terzaghi (1965) correction for scanline / illumination direction bias
+
+  FRACTURE INTENSITY
+  - P20: fracture traces per unit area
+  - P21: fracture trace length per unit area
+  - P22: dimensionless intensity (Sanderson and Nixon 2015)
+
+  LENGTH DISTRIBUTION
+  - MLE fitting: power law | lognormal | exponential | gamma
+  - Model selection by AIC and KS test (Clauset et al. 2009)
+  - 6-panel figure: PDF | log-binned PDF | model comparison | log-log PDF | CDF | CCDF
+  - Bias warnings: censoring, truncation, scale dependence
+
+  OUTPUTS
+  - Rose diagram: PNG + PDF (vector) + SVG (editable)
+  - Length distribution analysis PNG (6 panels)
+  - Statistics CSV
+  - Bin data CSV (compatible with RockWorks, Stereonet, GEOrient, Dips, OpenStereo, Excel)
+
+  INTERACTIVE STUDIO
+  - Live-preview dock widget with debounced auto-update
+  - Four tabs: Rose Diagram | Histogram | Distribution | Statistics table
+  - Set isolation buttons auto-populated after fracture set detection
+  - Export all outputs to a chosen folder in one click
+
+  REQUIREMENTS
+  QGIS 3.16 or later. Install via OSGeo4W Shell:
+    pip install scipy
+
+tracker=https://github.com/moyodanj/roselab/issues
+repository=https://github.com/moyodanj/roselab
+homepage=https://github.com/moyodanj/roselab
+
+hasProcessingProvider=yes
+tags=rose diagram, orientation analysis, circular statistics, lineament, fault, joint, fracture, structural geology, azimuth, bearing, DEM, remote sensing, hydrology, geomorphology, geotechnical
+icon=icon.png
+experimental=True
+deprecated=False
+server=False
+
+changelog=
+  1.0.0
+  - Initial release as RoseLab
+  - Rose diagram with 4 weight types and 4 scaling options
+  - Bidirectional and full-circle modes, half-rose option
+  - Attribute field weight (weight petals by any numeric field)
+  - Von Mises KDE smooth density curve
+  - Automatic fracture set detection (S1-S4) with set isolation
+  - Mean vector ray with Watson confidence arc
+  - Multi-layer overlay (second dataset as outlined petals)
+  - Watson U2 two-sample non-parametric comparison
+  - Terzaghi sampling bias correction
+  - P20 / P21 / P22 fracture intensity metrics
+  - Length distribution MLE fitting (power law, lognormal, exponential, gamma)
+  - AIC + KS model selection, 6-panel distribution figure
+  - Full statistics table in Studio (no CSV needed for quick review)
+  - Bin CSV compatible with RockWorks, Stereonet, GEOrient, Dips, OpenStereo
+  - Lazy matplotlib loading — no QGIS startup lag
+  - Single-click studio open/close
